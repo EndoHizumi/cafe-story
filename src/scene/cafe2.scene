@@ -1,0 +1,27 @@
+<scene>
+  <scenario>
+    <show mode="bg" src="./src/resource/background/cafe-bg.png" />
+    <show src="./src/resource/chara/friend.png" name="アリス" pos="center:bottom" />
+    <text>アリスは、カウンターの前でにこにこと出迎えてくれている。</text>
+    <text>マウスを近づけると、店内でできることが浮かび上がってくる。</text>
+
+    <!--
+      cafe2の遷移先(店を出る/カウンター/アリス/おみくじ)はすべてcafe2.html側の
+      ホバー要素(onclick="api.core.route(...)")から行う。
+      WebTaleKitはシナリオ実行ループ(while (hasNext()) { runScenario() })が
+      シナリオを使い切ると停止してしまうため、待機とジャンプでシナリオを
+      アイドル状態のまま回し続け、外部からのrouteをいつでも受け付けられるようにする。
+    -->
+    <wait time="300" />
+    <jump index="4" />
+  </scenario>
+
+  <script>
+    export const sceneConfig = {
+      name: 'cafe2',
+      background: './src/resource/background/cafe-bg.png',
+      bgm: './src/resource/bgm/calm_theme.wav',
+      template: './src/screen/cafe2.html'
+    }
+  </script>
+</scene>

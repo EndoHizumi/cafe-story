@@ -36,53 +36,72 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 3rem;
+      justify-content: flex-end;
+      padding-bottom: 90px;
+      gap: 1rem;
+      box-sizing: border-box;
       z-index: 10;
     }
 
     .logo-image {
-      max-width: 400px;
-      width: 100%;
+      position: absolute;
+      top: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 460px;
+      width: 60%;
       height: auto;
       filter: drop-shadow(2px 2px 8px rgba(0, 0, 0, 0.5));
     }
 
     .menu { display: flex; flex-direction: column; gap: 1rem; }
 
-    .menu-item {
-      background: rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+    .title-button {
+      width: 186px;
+      height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(12, 45, 9, 0.8);
+      border: 4px solid #9A4616;
       border-radius: 8px;
-      padding: 1rem 3rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
       color: #fff;
-      text-align: center;
-      font-family: inherit;
+      font-family: "Noto Sans JP", sans-serif;
+      font-weight: bold;
+      font-size: 17px;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .menu-item:hover {
-      background: rgba(255, 255, 255, 0.25);
+    .title-button:hover {
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
     }
 
-    .menu-ja { display: block; font-size: 1.1rem; font-weight: 500; }
-    .menu-en { display: block; font-size: 0.75rem; opacity: 0.7; margin-top: 0.25rem; }
+    .title-button .en {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: normal;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
   </style>
 </head>
 <body>
   <div id="main">
     <div id="interactiveView">
-      <div class="logo">
-        <img src="./src/resource/system/logo.png" alt="Cafe Story" class="logo-image">
-      </div>
+      <img src="./src/resource/system/logo.png" alt="Cafe Story" class="logo-image">
       <nav class="menu">
-        <button class="menu-item" onclick="api.core.route({to: 'main'})">
-          <span class="menu-ja">はじめから</span>
-          <span class="menu-en">New Game</span>
+        <button class="title-button" onclick="api.core.route({to: 'entrance'})">
+          はじめから
+          <span class="en">New Game</span>
+        </button>
+        <button class="title-button" onclick="try { api.save.load({slot: 'quick'}) } catch (e) { console.warn('セーブデータが見つかりません', e) }">
+          つづきから
+          <span class="en">Load Game</span>
         </button>
       </nav>
     </div>

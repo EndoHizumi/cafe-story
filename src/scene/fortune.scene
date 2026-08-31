@@ -1,0 +1,44 @@
+<scene>
+  <scenario>
+    <text>棚の隅に置かれた、小さなおみくじ箱。試しに引いてみることにした。</text>
+    <call method="fetchFortune()" />
+    <choice>
+      <item label="カフェへ戻る" onSelect="back">
+        <route to="cafe2" />
+      </item>
+    </choice>
+  </scenario>
+
+  <script>
+    export const sceneConfig = {
+      name: 'fortune',
+      background: './src/resource/background/cafe-bg.png',
+      bgm: '',
+      template: './src/screen/game.html'
+    }
+
+    // WebTaleKit APIをJavaScriptから直接呼び出し、外部APIの応答を描画する例。
+    // <call>タグはPromiseをawaitしないため、結果はdrawer APIで直接描画する。
+    let apiRef = null;
+
+    export function init(api) {
+      apiRef = api;
+    }
+
+    export async function fetchFortune() {
+      apiRef.drawer.drawName('システム');
+      await apiRef.drawer.drawText('今日のひとことを調べています……', 25);
+      try {
+        const response = await fetch('https://api.adviceslip.com/advice');
+        const data = await response.json();
+        apiRef.drawer.clearText();
+        apiRef.drawer.drawName('今日のひとこと');
+        await apiRef.drawer.drawText(data.slip.advice, 25);
+      } catch (error) {
+        apiRef.drawer.clearText();
+        apiRef.drawer.drawName('システム');
+        await apiRef.drawer.drawText('通信エラーが発生しました。オフラインの時は使えないみたい。', 25);
+      }
+    }
+  </script>
+</scene>

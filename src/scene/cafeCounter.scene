@@ -1,0 +1,262 @@
+<scene>
+  <scenario>
+    <show mode="bg" src="./src/resource/background/counter.png" />
+    <show src="./src/resource/chara/master.png" name="マスター" pos="right:bottom" />
+    <say name="マスター">いらっしゃい。何を注文する？ うちの名物はブレンドコーヒーだよ。</say>
+    <choice prompt="何を注文しますか？">
+      <item label="ブレンドコーヒー ¥500">
+        <dialog id="orderConfirm" template="./src/screen/order_confirm_dialog.html" if="money >= 500">
+          <prompt>ブレンドコーヒー ¥500 これを注文しますか</prompt>
+          <actions>
+            <action value="yes" id="buy" label="はい">
+              <call method="buyDrink('ブレンドコーヒー', 500)" />
+              <show mode="cutin" src="./src/resource/drink/blend.png" name="orderedDrink" />
+              <text>ブレンドコーヒーを受け取った。</text>
+              <hide name="orderedDrink" />
+              <route to="conversation" />
+            </action>
+            <action value="no" id="cancel" label="いいえ">
+              <text>注文をやめた。</text>
+              <jump index="3" />
+            </action>
+          </actions>
+        </dialog>
+        <dialog id="notEnoughMoney" template="./src/screen/warning_dialog.html" if="money < 500">
+          <prompt>ブレンドコーヒー ¥500 所持金が不足しています</prompt>
+          <actions>
+            <action value="close" id="close" label="閉じる">
+              <jump index="3" />
+            </action>
+          </actions>
+        </dialog>
+      </item>
+
+      <item label="アメリカンコーヒー ¥280">
+        <dialog id="orderConfirm" template="./src/screen/order_confirm_dialog.html" if="money >= 280">
+          <prompt>アメリカンコーヒー ¥280 これを注文しますか</prompt>
+          <actions>
+            <action value="yes" id="buy" label="はい">
+              <call method="buyDrink('アメリカンコーヒー', 280)" />
+              <show mode="cutin" src="./src/resource/drink/americano.png" name="orderedDrink" />
+              <text>アメリカンコーヒーを受け取った。</text>
+              <hide name="orderedDrink" />
+              <route to="conversation" />
+            </action>
+            <action value="no" id="cancel" label="いいえ">
+              <text>注文をやめた。</text>
+              <jump index="3" />
+            </action>
+          </actions>
+        </dialog>
+        <dialog id="notEnoughMoney" template="./src/screen/warning_dialog.html" if="money < 280">
+          <prompt>アメリカンコーヒー ¥280 所持金が不足しています</prompt>
+          <actions>
+            <action value="close" id="close" label="閉じる">
+              <jump index="3" />
+            </action>
+          </actions>
+        </dialog>
+      </item>
+
+      <item label="カフェラテ ¥550">
+        <dialog id="orderConfirm" template="./src/screen/order_confirm_dialog.html" if="money >= 550">
+          <prompt>カフェラテ ¥550 これを注文しますか</prompt>
+          <actions>
+            <action value="yes" id="buy" label="はい">
+              <call method="buyDrink('カフェラテ', 550)" />
+              <show mode="cutin" src="./src/resource/drink/cafelatte.png" name="orderedDrink" />
+              <text>カフェラテを受け取った。</text>
+              <hide name="orderedDrink" />
+              <route to="conversation" />
+            </action>
+            <action value="no" id="cancel" label="いいえ">
+              <text>注文をやめた。</text>
+              <jump index="3" />
+            </action>
+          </actions>
+        </dialog>
+        <dialog id="notEnoughMoney" template="./src/screen/warning_dialog.html" if="money < 550">
+          <prompt>カフェラテ ¥550 所持金が不足しています</prompt>
+          <actions>
+            <action value="close" id="close" label="閉じる">
+              <jump index="3" />
+            </action>
+          </actions>
+        </dialog>
+      </item>
+
+      <item label="ミルクティー ¥420">
+        <dialog id="orderConfirm" template="./src/screen/order_confirm_dialog.html" if="money >= 420">
+          <prompt>ミルクティー ¥420 これを注文しますか</prompt>
+          <actions>
+            <action value="yes" id="buy" label="はい">
+              <call method="buyDrink('ミルクティー', 420)" />
+              <show mode="cutin" src="./src/resource/drink/milktea.png" name="orderedDrink" />
+              <text>ミルクティーを受け取った。</text>
+              <hide name="orderedDrink" />
+              <route to="conversation" />
+            </action>
+            <action value="no" id="cancel" label="いいえ">
+              <text>注文をやめた。</text>
+              <jump index="3" />
+            </action>
+          </actions>
+        </dialog>
+        <dialog id="notEnoughMoney" template="./src/screen/warning_dialog.html" if="money < 420">
+          <prompt>ミルクティー ¥420 所持金が不足しています</prompt>
+          <actions>
+            <action value="close" id="close" label="閉じる">
+              <jump index="3" />
+            </action>
+          </actions>
+        </dialog>
+      </item>
+
+      <item label="抹茶ラテ ¥480">
+        <dialog id="orderConfirm" template="./src/screen/order_confirm_dialog.html" if="money >= 480">
+          <prompt>抹茶ラテ ¥480 これを注文しますか</prompt>
+          <actions>
+            <action value="yes" id="buy" label="はい">
+              <call method="buyDrink('抹茶ラテ', 480)" />
+              <show mode="cutin" src="./src/resource/drink/matchalatte.png" name="orderedDrink" />
+              <text>抹茶ラテを受け取った。</text>
+              <hide name="orderedDrink" />
+              <route to="conversation" />
+            </action>
+            <action value="no" id="cancel" label="いいえ">
+              <text>注文をやめた。</text>
+              <jump index="3" />
+            </action>
+          </actions>
+        </dialog>
+        <dialog id="notEnoughMoney" template="./src/screen/warning_dialog.html" if="money < 480">
+          <prompt>抹茶ラテ ¥480 所持金が不足しています</prompt>
+          <actions>
+            <action value="close" id="close" label="閉じる">
+              <jump index="3" />
+            </action>
+          </actions>
+        </dialog>
+      </item>
+
+      <item label="オレンジジュース ¥300">
+        <dialog id="orderConfirm" template="./src/screen/order_confirm_dialog.html" if="money >= 300">
+          <prompt>オレンジジュース ¥300 これを注文しますか</prompt>
+          <actions>
+            <action value="yes" id="buy" label="はい">
+              <call method="buyDrink('オレンジジュース', 300)" />
+              <show mode="cutin" src="./src/resource/drink/orangejuice.png" name="orderedDrink" />
+              <text>オレンジジュースを受け取った。</text>
+              <hide name="orderedDrink" />
+              <route to="conversation" />
+            </action>
+            <action value="no" id="cancel" label="いいえ">
+              <text>注文をやめた。</text>
+              <jump index="3" />
+            </action>
+          </actions>
+        </dialog>
+        <dialog id="notEnoughMoney" template="./src/screen/warning_dialog.html" if="money < 300">
+          <prompt>オレンジジュース ¥300 所持金が不足しています</prompt>
+          <actions>
+            <action value="close" id="close" label="閉じる">
+              <jump index="3" />
+            </action>
+          </actions>
+        </dialog>
+      </item>
+
+      <item label="キャラメルラテ ¥550">
+        <dialog id="orderConfirm" template="./src/screen/order_confirm_dialog.html" if="money >= 550">
+          <prompt>キャラメルラテ ¥550 これを注文しますか</prompt>
+          <actions>
+            <action value="yes" id="buy" label="はい">
+              <call method="buyDrink('キャラメルラテ', 550)" />
+              <show mode="cutin" src="./src/resource/drink/caramellatte.png" name="orderedDrink" />
+              <text>キャラメルラテを受け取った。</text>
+              <hide name="orderedDrink" />
+              <route to="conversation" />
+            </action>
+            <action value="no" id="cancel" label="いいえ">
+              <text>注文をやめた。</text>
+              <jump index="3" />
+            </action>
+          </actions>
+        </dialog>
+        <dialog id="notEnoughMoney" template="./src/screen/warning_dialog.html" if="money < 550">
+          <prompt>キャラメルラテ ¥550 所持金が不足しています</prompt>
+          <actions>
+            <action value="close" id="close" label="閉じる">
+              <jump index="3" />
+            </action>
+          </actions>
+        </dialog>
+      </item>
+
+      <item label="ココア ¥380">
+        <dialog id="orderConfirm" template="./src/screen/order_confirm_dialog.html" if="money >= 380">
+          <prompt>ココア ¥380 これを注文しますか</prompt>
+          <actions>
+            <action value="yes" id="buy" label="はい">
+              <call method="buyDrink('ココア', 380)" />
+              <show mode="cutin" src="./src/resource/drink/cocoa.png" name="orderedDrink" />
+              <text>ココアを受け取った。</text>
+              <hide name="orderedDrink" />
+              <route to="conversation" />
+            </action>
+            <action value="no" id="cancel" label="いいえ">
+              <text>注文をやめた。</text>
+              <jump index="3" />
+            </action>
+          </actions>
+        </dialog>
+        <dialog id="notEnoughMoney" template="./src/screen/warning_dialog.html" if="money < 380">
+          <prompt>ココア ¥380 所持金が不足しています</prompt>
+          <actions>
+            <action value="close" id="close" label="閉じる">
+              <jump index="3" />
+            </action>
+          </actions>
+        </dialog>
+      </item>
+
+      <item label="今日は何も頼まない（戻る）">
+        <call method="skipDrink()" />
+        <text>今日は何も頼まずに、席へ戻ることにした。</text>
+        <route to="conversation" />
+      </item>
+    </choice>
+  </scenario>
+
+  <script>
+    export const sceneConfig = {
+      name: 'cafeCounter',
+      background: './src/resource/background/counter.png',
+      bgm: './src/resource/bgm/calm_theme.wav',
+      template: './src/screen/cafeCounter.html'
+    }
+
+    // 所持金・所持アイテムはstoreに保存し、シーンをまたいで共有する。
+    // Core.loadSceneはモジュールを読み込んだ直後にthis.sceneFileへ
+    // スナップショットを取るため、init()内で変数を書き換えても
+    // スナップショットには反映されない。モジュール読み込み時（import実行時）に
+    // 同期的にstoreから復元することで、スナップショットにも正しい値が乗るようにする。
+    const restoredMoney = window.api ? window.api.store.get('money') : undefined;
+    const restoredHeld = window.api ? window.api.store.get('heldDrink') : undefined;
+
+    export let money = typeof restoredMoney === 'number' ? restoredMoney : 300;
+    export let heldDrink = typeof restoredHeld === 'string' ? restoredHeld : '';
+
+    export function buyDrink(name, price) {
+      money -= price;
+      heldDrink = name;
+      window.api.store.set('money', money);
+      window.api.store.set('heldDrink', heldDrink);
+    }
+
+    export function skipDrink() {
+      heldDrink = '';
+      window.api.store.set('heldDrink', heldDrink);
+    }
+  </script>
+</scene>

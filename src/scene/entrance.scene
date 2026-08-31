@@ -1,0 +1,31 @@
+<scene>
+  <scenario>
+    <text>大学に講義のない、のんびりとした午後。</text>
+    <text>行きつけのカフェへ向かって、見慣れた街を歩いていく。</text>
+    <sound mode="se" src="./src/resource/se/doorbell.wav" play />
+    <show mode="bg" src="./src/resource/background/cafe-bg.png" transition="fade" />
+    <sound mode="bgm" src="./src/resource/bgm/calm_theme.wav" />
+    <text>木の扉を押し開けると、コーヒーの香りがふわりと広がった。</text>
+    <show src="./src/resource/chara/friend.png" name="アリス" pos="center:bottom" transition="fade" />
+    <say name="アリス">いらっしゃいませ！ あ、いつものお客さんだ！</say>
+    <show src="./src/resource/chara/master.png" name="マスター" pos="right:bottom" />
+    <say name="マスター">いらっしゃい。ゆっくりしていってくれ。</say>
+    <say name="アリス">今日もお店を案内するね。気になるところをクリックしてみて。</say>
+    <route to="cafe2" />
+  </scenario>
+
+  <script>
+    export const sceneConfig = {
+      name: 'entrance',
+      background: './src/resource/background/town.png',
+      bgm: '',
+      template: './src/screen/game.html'
+    }
+
+    // 新しくゲームを始めるタイミングで所持金・所持アイテムを初期化する
+    export function init(api) {
+      api.store.set('money', 300);
+      api.store.set('heldDrink', '');
+    }
+  </script>
+</scene>

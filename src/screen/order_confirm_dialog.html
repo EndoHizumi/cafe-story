@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #dialogContainer {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: #202020;
+      border: 5px solid #B0771F;
+      color: #fff;
+      font-family: 'Noto Sans JP', Arial, sans-serif;
+      max-width: 480px;
+    }
+
+    .dialog-prompt {
+      padding: 10px 20px;
+      font-size: 16px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .dialog-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .dialog-button {
+      background: none;
+      border: 1px solid #BBB5B5;
+      padding: 10px 51px;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    #dialog-button-cancel {
+      border: none;
+    }
+
+    #dialogContainer[open] {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+  <dialog id="dialogContainer">
+    <div class="dialog-prompt"></div>
+    <div class="dialog-buttons"></div>
+  </dialog>
+</body>
+</html>

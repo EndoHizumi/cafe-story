@@ -39,60 +39,72 @@
       top: 0px;
     }
 
+    #messageWindow {
+      position: absolute;
+      bottom: 46px;
+      left: 5%;
+      width: 90%;
+      background: rgba(32, 32, 32, 0.8);
+      border: 4px solid #B0771F;
+      border-radius: 8px;
+      padding: 20px;
+      box-sizing: border-box;
+      color: #fff;
+      user-select: none;
+    }
+
     #nameView {
       user-select: none;
       position: absolute;
-      top: -10px;
-      left: 0;
-      width: 100%;
-      height: 50px;
-      color: #fff;
-      padding: 10px;
-      box-sizing: border-box;
+      top: -44px;
+      left: 20px;
+      background: rgba(32, 32, 32, 0.8);
+      border: 4px solid #B0771F;
+      border-radius: 8px;
+      padding: 8px 20px;
+      margin: 0;
       font-weight: bold;
-      font-size: larger;
+      font-size: 20px;
+      color: #fff;
+    }
+
+    #nameView:empty {
+      display: none;
     }
 
     p#messageView {
-      padding-left: 30px;
-      padding-top: 30px;
-    }
-
-    #messageWindow {
-      user-select: none;
-      position: absolute;
-      bottom: 30px;
-      left: 0;
-      width: 100%;
-      height: calc(720px / 4);
-      background-color: rgba(28, 41, 189, 0.3);
-      color: #fff;
-      padding: 10px;
-      box-sizing: border-box;
-      overflow-y: auto;
-    }
-
-    .controls {
-      display: flex;
-      justify-content: space-around;
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 30px;
-      background-color: #000;
-      color: #fff;
-    }
-
-    .control-item {
-      text-decoration: none;
-      color: #fff;
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.8;
+      min-height: 3.6em;
     }
 
     #waitCircle {
       position: absolute;
       right: 10px;
       bottom: 10px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 20px;
+      position: absolute;
+      bottom: 8px;
+      right: 5%;
+      color: #fff;
+    }
+
+    .control-item {
+      text-decoration: none;
+      color: #eee;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+    }
+
+    .control-item:hover {
+      color: #fff;
+      text-decoration: underline;
     }
   </style>
 </head>
@@ -105,16 +117,11 @@
       <img id="waitCircle" src="./src/resource/system/wait.gif" style="visibility: hidden;" width="20px" height="20px">
     </div>
     <div class="controls">
-      <a href="#" class="control-item">skip</a>
-      <a href="#" class="control-item">auto</a>
-      <a href="#" class="control-item">save</a>
-      <a href="#" class="control-item">load</a>
-      <a href="#" class="control-item">q.save</a>
-      <a href="#" class="control-item">q.load</a>
-      <a href="#" class="control-item">log</a>
-      <a href="#" class="control-item">config</a>
-      <a href="#" class="control-item">title</a>
-      <a href="#" class="control-item">close</a>
+      <a href="#" class="control-item" onclick="event.preventDefault(); api.playback.setSkip(!api.playback.getSkip())">skip</a>
+      <a href="#" class="control-item" onclick="event.preventDefault(); api.playback.setAuto(!api.playback.getAuto())">auto</a>
+      <a href="#" class="control-item" onclick="event.preventDefault(); api.save.save({slot: 'quick', name: 'クイックセーブ'})">save</a>
+      <a href="#" class="control-item" onclick="event.preventDefault(); try { api.save.load({slot: 'quick'}) } catch (e) { console.warn('セーブデータが見つかりません', e) }">load</a>
+      <a href="#" class="control-item" onclick="event.preventDefault(); api.core.route({to: 'title'})">title</a>
     </div>
   </div>
 </body>

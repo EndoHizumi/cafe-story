@@ -1,0 +1,71 @@
+<scene>
+  <scenario>
+    <show mode="bg" src="./src/resource/background/cafe-bg.png" />
+    <show src="./src/resource/chara/friend.png" name="アリス" pos="right:bottom" />
+    <text>アリスが、いつもの席に座るよう促してくれた。</text>
+    <!-- moveToのx/yは現在位置からの相対移動量。少し中央側へ身を寄せてくる演出。 -->
+    <moveTo name="アリス" x="-180" y="0" duration="1.5" />
+
+    <!-- heldDrinkの有無で表示するCGを出し分ける -->
+    <show mode="cg" src="./src/resource/cg/alice_with_drink.png" if="heldDrink" />
+    <show mode="cg" src="./src/resource/cg/alice_no_drink.png" if="!heldDrink" />
+    <say name="アリス" if="heldDrink">今日は、何を頼んだの？　教えて！教えて！</say>
+    <say name="アリス" if="!heldDrink">あれ、何も頼まなかったの？</say>
+    <text if="heldDrink">{{heldDrink}}の香りが漂う中、二人はゆったりと話し始めた。</text>
+    <text if="!heldDrink">それでも、二人はゆったりと話し始めた。</text>
+    <hide mode="cg" />
+
+    <say name="アリス">そういえば、初めてこの店に来てくれた日のこと、覚えてる？</say>
+    <show mode="bg" src="./src/resource/background/town.png" sepia="70" />
+    <text>あの日も、こんな風に街を歩いていた。</text>
+    <show mode="bg" src="./src/resource/background/cafe-bg.png" />
+    <say name="アリス">あの時からずっと、常連さんだもんね。</say>
+
+    <choice>
+      <item label="アリスに相談してみる" onSelect="askAlice">
+        <text post="https://httpbin.org/post">
+          <progress>アリスが考え中……</progress>
+          <header>
+            <content-type>application/json</content-type>
+          </header>
+          <data>
+            <question>今日のおすすめのコーヒーを教えて！</question>
+          </data>
+          <then>「ちゃんと届いたよ。今度、真面目に考えておくね！」</then>
+          <error>うーん、うまく聞き取れなかったみたい。</error>
+        </text>
+      </item>
+      <item label="他の話をする" onSelect="skipAdvice">
+        <text>特に相談することもなく、他愛のない話を続けた。</text>
+      </item>
+    </choice>
+
+    <say name="アリス">あのさ、最近ちょっと気になってることがあるんだけど。</say>
+    <say name="アリス">……やっぱ、なんでもない！</say>
+    <text>アリスは照れくさそうに笑った。</text>
+    <choice>
+      <item label="そろそろ帰ろうか" onSelect="goHome">
+        <route to="ending" />
+      </item>
+      <item label="もう少し話そう" onSelect="stayMore">
+        <say name="アリス">いいね、じゃあゆっくりしていって。</say>
+        <jump index="11" />
+      </item>
+    </choice>
+  </scenario>
+
+  <script>
+    export const sceneConfig = {
+      name: 'conversation',
+      background: './src/resource/background/cafe-bg.png',
+      bgm: './src/resource/bgm/calm_theme.wav',
+      template: './src/screen/game.html'
+    }
+
+    // カフェカウンターで所持した飲み物の情報をstoreから復元する。
+    // (init()内での代入はCoreが取るスナップショットに間に合わないため、
+    //  モジュール読み込み時に同期的に復元する)
+    const restoredHeld = window.api ? window.api.store.get('heldDrink') : undefined;
+    export let heldDrink = typeof restoredHeld === 'string' ? restoredHeld : '';
+  </script>
+</scene>

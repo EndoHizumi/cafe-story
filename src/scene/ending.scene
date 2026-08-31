@@ -1,8 +1,11 @@
 <scene>
   <scenario>
     <text>楽しい時間はあっという間に過ぎた。</text>
-    <say name="ユキ">またここで会おうね！</say>
-    <text>ユキは手を振って、夕暮れの街に消えていった。</text>
+    <say name="アリス">またここで会おうね！</say>
+    <text>アリスは手を振って、夕暮れの街に消えていった。</text>
+    <show mode="cg" src="./src/resource/background/sunset.png" />
+    <text>夕焼けに染まる、いつもの帰り道。</text>
+    <hide mode="cg" />
     <text>— Fin —</text>
     <choice>
       <item label="タイトルに戻る" onSelect="toTitle">
