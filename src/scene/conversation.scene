@@ -7,12 +7,12 @@
     <moveTo name="アリス" x="-180" y="0" duration="1.5" />
 
     <!-- heldDrinkの有無で表示するCGを出し分ける -->
-    <show mode="cg" src="./src/resource/cg/alice_with_drink.png" if="heldDrink" />
-    <show mode="cg" src="./src/resource/cg/alice_no_drink.png" if="!heldDrink" />
-    <say name="アリス" if="heldDrink">今日は、何を頼んだの？　教えて！教えて！</say>
-    <say name="アリス" if="!heldDrink">あれ、何も頼まなかったの？</say>
-    <text if="heldDrink">{{heldDrink}}の香りが漂う中、二人はゆったりと話し始めた。</text>
-    <text if="!heldDrink">それでも、二人はゆったりと話し始めた。</text>
+    <show mode="cg" src="./src/resource/cg/alice_with_drink.png" if="heldDrink()" />
+    <show mode="cg" src="./src/resource/cg/alice_no_drink.png" if="!heldDrink()" />
+    <say name="アリス" if="heldDrink()">今日は、何を頼んだの？　教えて！教えて！</say>
+    <say name="アリス" if="!heldDrink()">あれ、何も頼まなかったの？</say>
+    <text if="heldDrink()">{{heldDrink()}}の香りが漂う中、二人はゆったりと話し始めた。</text>
+    <text if="!heldDrink()">それでも、二人はゆったりと話し始めた。</text>
     <hide mode="cg" />
 
     <say name="アリス">そういえば、初めてこの店に来てくれた日のこと、覚えてる？</say>
@@ -62,10 +62,12 @@
       template: './src/screen/game.html'
     }
 
-    // カフェカウンターで所持した飲み物の情報をstoreから復元する。
-    // (init()内での代入はCoreが取るスナップショットに間に合わないため、
-    //  モジュール読み込み時に同期的に復元する)
-    const restoredHeld = window.api ? window.api.store.get('heldDrink') : undefined;
-    export let heldDrink = typeof restoredHeld === 'string' ? restoredHeld : '';
+    // カフェカウンターで所持した飲み物の情報をstoreから読み取る。
+    // .sceneのモジュールはキャッシュされ再訪時に再実行されないため、
+    // 値を変数に一度だけコピーせず、毎回storeから読み直す関数にする。
+    export function heldDrink() {
+      const stored = window.api ? window.api.store.get('heldDrink') : undefined;
+      return typeof stored === 'string' ? stored : '';
+    }
   </script>
 </scene>

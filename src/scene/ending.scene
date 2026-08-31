@@ -9,6 +9,7 @@
     <text>— Fin —</text>
     <choice>
       <item label="タイトルに戻る" onSelect="toTitle">
+        <call method="resetGameState()" />
         <route to="title" />
       </item>
     </choice>
@@ -20,6 +21,16 @@
       background: './src/resource/background/sunset.png',
       bgm: './src/resource/bgm/title_theme.mp3',
       template: './src/screen/game.html'
+    }
+
+    // タイトルに戻る前に所持金・所持アイテムをリセットする。
+    // (次の「はじめから」でcafeCounter/conversationが読み直す際、
+    //  storeの値がクリアされた状態になっている必要があるため)
+    export function resetGameState() {
+      if (window.api) {
+        window.api.store.set('money', 300);
+        window.api.store.set('heldDrink', '');
+      }
     }
   </script>
 </scene>
