@@ -44,6 +44,7 @@
       bottom: 46px;
       left: 5%;
       width: 90%;
+      height: 10%;
       background: rgba(32, 32, 32, 0.8);
       border: 4px solid #B0771F;
       border-radius: 8px;
@@ -75,8 +76,6 @@
     p#messageView {
       margin: 0;
       font-size: 20px;
-      line-height: 1.8;
-      min-height: 3.6em;
     }
 
     #waitCircle {
@@ -113,25 +112,6 @@
       z-index: 20;
     }
 
-    .hotspot .label {
-      display: none;
-      position: absolute;
-      top: -36px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 4px 12px;
-      white-space: nowrap;
-      background: rgba(32, 32, 32, 0.8);
-      border: 2px solid #B0771F;
-      border-radius: 6px;
-      color: #fff;
-      font-size: 14px;
-    }
-
-    .hotspot:hover .label {
-      display: block;
-    }
-
     /* 店から出る/カウンターへ: イラストアイコンで常時表示するホットスポット */
     .hotspot-icon {
       width: 96px;
@@ -158,12 +138,12 @@
 
     #doorHotspot {
       left: 24px;
-      bottom: 96px;
+      bottom: 125px;
     }
 
     #counterHotspot {
       right: 24px;
-      bottom: 96px;
+      bottom: 125px;
     }
 
     /* アリスに話しかける: 立ち絵に重ねる透明な当たり判定(見た目の変更なし) */
@@ -201,23 +181,23 @@
   <div id="main">
     <div id="interactiveView"></div>
 
-    <div class="hotspot hotspot-icon" id="doorHotspot" onclick="api.core.route({to: 'ending'})">
+    <div class="hotspot hotspot-icon" id="doorHotspot" onclick="api.core.route({to: 'ending'})"
+      onmouseenter="showHotspotHint('そろそろお店を出て、今日は解散しようか。')" onmouseleave="hideHotspotHint()">
       <img src="./src/resource/system/exit_dafe.png" alt="店から出る">
-      <span class="label">店から出る</span>
     </div>
-    <div class="hotspot hotspot-icon" id="counterHotspot" onclick="api.core.route({to: 'cafeCounter'})">
+    <div class="hotspot hotspot-icon" id="counterHotspot" onclick="api.core.route({to: 'cafeCounter'})"
+      onmouseenter="showHotspotHint('カウンターで飲み物を注文できそう。')" onmouseleave="hideHotspotHint()">
       <img src="./src/resource/system/go_to_counter.png" alt="カウンターへ">
-      <span class="label">カウンターへ</span>
     </div>
-    <div class="hotspot" id="aliceHotspot" onclick="api.core.route({to: 'conversation'})">
-      <span class="label">アリスに話しかける</span>
+    <div class="hotspot" id="aliceHotspot" onclick="api.core.route({to: 'conversation'})"
+      onmouseenter="showHotspotHint('アリスに話しかけてみよう。')" onmouseleave="hideHotspotHint()">
     </div>
-    <div class="hotspot" id="omikujiHotspot" onclick="api.core.route({to: 'fortune'})">
+    <div class="hotspot" id="omikujiHotspot" onclick="api.core.route({to: 'fortune'})"
+      onmouseenter="showHotspotHint('おみくじを引いてみようかな。')" onmouseleave="hideHotspotHint()">
       🔮
-      <span class="label">おみくじを引く</span>
     </div>
 
-    <div id="messageWindow">
+    <div id="messageWindow" data-idle-name="" data-idle-message="マウスを近づけると、店内でできることが浮かび上がってくる。">
       <p id="nameView"></p>
       <p id="messageView"></p>
       <img id="waitCircle" src="./src/resource/system/wait.gif" style="visibility: hidden;" width="20px" height="20px">

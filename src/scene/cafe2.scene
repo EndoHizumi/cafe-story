@@ -1,8 +1,5 @@
 <scene>
   <scenario>
-    <show mode="bg" src="./src/resource/background/cafe-bg.png" />
-    <show src="./src/resource/chara/friend.png" name="アリス" pos="center:bottom" />
-    <text>アリスは、カウンターの前でにこにこと出迎えてくれている。</text>
     <text>マウスを近づけると、店内でできることが浮かび上がってくる。</text>
 
     <!--
@@ -13,13 +10,13 @@
       アイドル状態のまま回し続け、外部からのrouteをいつでも受け付けられるようにする。
     -->
     <wait time="300" />
-    <jump index="4" />
+    <jump index="1" />
   </scenario>
 
   <script>
     export const sceneConfig = {
       name: 'cafe2',
-      background: './src/resource/background/cafe-bg.png',
+      background: './src/resource/background/cafe2-bg.png',
       bgm: './src/resource/bgm/calm_theme.wav',
       template: './src/screen/cafe2.html'
     }
