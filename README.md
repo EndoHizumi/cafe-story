@@ -127,8 +127,8 @@ cafe-story/
 `src/scene/*.scene` を編集後、`npm run dev` を実行するとコンパイルされます。
 シナリオの文法は [WebTaleKit ドキュメント](https://github.com/EndoHizumi/webTaleKit) を参照してください。
 
-なお、実装時に確認した限り、`webtalekit-alpha@0.2.14` では以下の点がドキュメントの記述と
-異なる挙動をします。
+なお、実装時に確認した限り、`webtalekit@0.3.0` では以下の点がドキュメントの記述と
+異なる挙動をします（`webtalekit-alpha@0.2.14` から引き継がれている未修正の挙動です）。
 
 - `<show>` の `sepia` / `mono` / `blur` 属性は 0〜100 のパーセント値です（`0.8` ではなく `80` のように指定）。
 - `<moveTo>` の `x` / `y` は絶対座標ではなく、現在位置からの相対移動量です。
