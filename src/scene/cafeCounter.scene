@@ -4,7 +4,7 @@
     <show src="./src/resource/chara/master.png" name="マスター" pos="right:bottom" />
     <say name="マスター">いらっしゃい。何を注文する？ うちの名物はブレンドコーヒーだよ。</say>
     <choice prompt="何を注文しますか？">
-      <item label="ブレンドコーヒー ¥500">
+      <item label="ブレンドコーヒー ¥500" default="./src/resource/drink/blend.png" hover="./src/resource/drink/blend.png" select="./src/resource/drink/blend.png">
         <dialog id="orderConfirm" template="./src/screen/order_confirm_dialog.html" if="money() >= 500">
           <prompt>ブレンドコーヒー ¥500 これを注文しますか</prompt>
           <actions>
@@ -31,7 +31,7 @@
         </dialog>
       </item>
 
-      <item label="アメリカンコーヒー ¥280">
+      <item label="アメリカンコーヒー ¥280" default="./src/resource/drink/americano.png" hover="./src/resource/drink/americano.png" select="./src/resource/drink/americano.png">
         <dialog id="orderConfirm" template="./src/screen/order_confirm_dialog.html" if="money() >= 280">
           <prompt>アメリカンコーヒー ¥280 これを注文しますか</prompt>
           <actions>
@@ -58,7 +58,7 @@
         </dialog>
       </item>
 
-      <item label="カフェラテ ¥550">
+      <item label="カフェラテ ¥550" default="./src/resource/drink/cafelatte.png" hover="./src/resource/drink/cafelatte.png" select="./src/resource/drink/cafelatte.png">
         <dialog id="orderConfirm" template="./src/screen/order_confirm_dialog.html" if="money() >= 550">
           <prompt>カフェラテ ¥550 これを注文しますか</prompt>
           <actions>
@@ -85,7 +85,7 @@
         </dialog>
       </item>
 
-      <item label="ミルクティー ¥420">
+      <item label="ミルクティー ¥420" default="./src/resource/drink/milktea.png" hover="./src/resource/drink/milktea.png" select="./src/resource/drink/milktea.png">
         <dialog id="orderConfirm" template="./src/screen/order_confirm_dialog.html" if="money() >= 420">
           <prompt>ミルクティー ¥420 これを注文しますか</prompt>
           <actions>
@@ -112,7 +112,7 @@
         </dialog>
       </item>
 
-      <item label="抹茶ラテ ¥480">
+      <item label="抹茶ラテ ¥480" default="./src/resource/drink/matchalatte.png" hover="./src/resource/drink/matchalatte.png" select="./src/resource/drink/matchalatte.png">
         <dialog id="orderConfirm" template="./src/screen/order_confirm_dialog.html" if="money() >= 480">
           <prompt>抹茶ラテ ¥480 これを注文しますか</prompt>
           <actions>
@@ -139,7 +139,7 @@
         </dialog>
       </item>
 
-      <item label="オレンジジュース ¥300">
+      <item label="オレンジジュース ¥300" default="./src/resource/drink/orangejuice.png" hover="./src/resource/drink/orangejuice.png" select="./src/resource/drink/orangejuice.png">
         <dialog id="orderConfirm" template="./src/screen/order_confirm_dialog.html" if="money() >= 300">
           <prompt>オレンジジュース ¥300 これを注文しますか</prompt>
           <actions>
@@ -166,7 +166,7 @@
         </dialog>
       </item>
 
-      <item label="キャラメルラテ ¥550">
+      <item label="キャラメルラテ ¥550" default="./src/resource/drink/caramellatte.png" hover="./src/resource/drink/caramellatte.png" select="./src/resource/drink/caramellatte.png">
         <dialog id="orderConfirm" template="./src/screen/order_confirm_dialog.html" if="money() >= 550">
           <prompt>キャラメルラテ ¥550 これを注文しますか</prompt>
           <actions>
@@ -193,7 +193,7 @@
         </dialog>
       </item>
 
-      <item label="ココア ¥380">
+      <item label="ココア ¥380" default="./src/resource/drink/cocoa.png" hover="./src/resource/drink/cocoa.png" select="./src/resource/drink/cocoa.png">
         <dialog id="orderConfirm" template="./src/screen/order_confirm_dialog.html" if="money() >= 380">
           <prompt>ココア ¥380 これを注文しますか</prompt>
           <actions>
@@ -220,7 +220,7 @@
         </dialog>
       </item>
 
-      <item label="今日は何も頼まない（戻る）">
+      <item label="戻る">
         <call method="skipDrink()" />
         <text>今日は何も頼まずに、席へ戻ることにした。</text>
         <route to="conversation" />

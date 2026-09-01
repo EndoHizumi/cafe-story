@@ -27,42 +27,80 @@
       align-items: center;
     }
 
-    #interactiveView {
+    .scene-title {
       position: absolute;
-      width: 88%;
-      left: 6%;
-      height: 480px;
-      display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-content: center;
-      gap: 14px;
-      top: 30px;
+      top: 24px;
+      left: 24px;
+      background: rgba(32, 32, 32, 0.85);
+      border: 3px solid #B0771F;
+      border-radius: 8px;
+      padding: 8px 20px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #fff;
+      z-index: 15;
+      user-select: none;
     }
 
-    /* 選択肢ボタン(.choice)は draw時にbackground-imageがインラインで指定されるため、
-       !importantでカフェ配色に上書きする */
+    #interactiveView {
+      position: absolute;
+      left: 4%;
+      top: 90px;
+      width: 620px;
+      display: grid !important;
+      grid-template-columns: repeat(4, 130px);
+      grid-auto-rows: 150px;
+      gap: 14px;
+      justify-content: start;
+      align-content: start;
+    }
+
+    /* 選択肢ボタン(.choice)はdrawer.jsがdefault/hover/select属性の画像を
+       background-imageとしてインライン指定する。ここではタイルの土台(枠・
+       キャプション部分の下地)だけをスタイルし、background-imageは上書きしない。 */
     #interactiveView .choice {
-      width: calc(25% - 14px) !important;
-      height: 64px !important;
-      background: rgba(32, 32, 32, 0.85) !important;
-      background-image: none !important;
+      width: 130px !important;
+      height: 150px !important;
+      background-color: rgba(32, 32, 32, 0.85) !important;
+      background-size: 76% auto !important;
+      background-position: top 10px center !important;
+      background-repeat: no-repeat !important;
       border: 3px solid #B0771F !important;
-      border-radius: 8px;
+      border-radius: 10px;
       display: flex !important;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
       text-align: center;
       color: #fff !important;
-      font-size: 15px;
+      font-size: 13px;
       font-weight: bold;
-      padding: 0 6px;
+      line-height: 1.3;
+      padding: 0 6px 8px !important;
       box-sizing: border-box;
+      box-shadow: inset 0 -58px 26px -20px rgba(0, 0, 0, 0.88);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
     #interactiveView .choice:hover {
-      background: rgba(176, 119, 31, 0.85) !important;
+      border-color: #ffb347;
+      transform: translateY(-3px);
+    }
+
+    /* 最後の「戻る」項目だけは画像を持たないため、明るい色のボタンとして
+       ドリンクタイルと視覚的に区別する */
+    #interactiveView .choice:last-child {
+      background-image: none !important;
+      background-color: rgba(245, 238, 224, 0.95) !important;
+      color: #3a2a15 !important;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+      font-size: 16px;
+    }
+
+    #interactiveView .choice:last-child:hover {
+      background-color: #fff !important;
     }
 
     #messageWindow {
@@ -136,6 +174,7 @@
 </head>
 <body>
   <div id="main">
+    <div class="scene-title">カフェカウンター</div>
     <div id="interactiveView"></div>
     <div id="messageWindow">
       <p id="nameView"></p>
