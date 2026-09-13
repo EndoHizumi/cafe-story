@@ -1,0 +1,168 @@
+{
+  "$note": "喫茶モカ 通し検証(v2) - 背景もキャラもローカル生成。キャラは背景の夕陽光になじませ済み。座標は cafe-bg-gen.png (1216x832) の座標系",
+  "background": {
+    "file": "bg_gen.png",
+    "width": 1216,
+    "height": 832,
+    "generatedLocally": true,
+    "model": "waiIllustriousSDXL_v170",
+    "seed": 1014900514,
+    "size": "1216x832",
+    "steps": 26,
+    "cfg": 7.0,
+    "sampler": "euler_ancestral"
+  },
+  "table_foreground_round": {
+    "label": "手前の丸テーブル",
+    "farRimPolyline": [
+      {
+        "x": 232,
+        "y": 740
+      },
+      {
+        "x": 270,
+        "y": 700
+      },
+      {
+        "x": 330,
+        "y": 660
+      },
+      {
+        "x": 420,
+        "y": 632
+      },
+      {
+        "x": 520,
+        "y": 620
+      },
+      {
+        "x": 620,
+        "y": 614
+      },
+      {
+        "x": 710,
+        "y": 617
+      },
+      {
+        "x": 800,
+        "y": 632
+      },
+      {
+        "x": 870,
+        "y": 655
+      },
+      {
+        "x": 930,
+        "y": 688
+      },
+      {
+        "x": 990,
+        "y": 740
+      }
+    ],
+    "farRimNote": "テーブルの奥側のふち。着席キャラの手はこのすぐ内側に乗る",
+    "nearRim": null,
+    "nearRimNote": "手前のふちは画面外(下端で切れている)。そのため、このテーブルではオクルーダーが『天板まるごと』になる"
+  },
+  "occluder": {
+    "file": "occluder_gen.png",
+    "placement": {
+      "x": 227,
+      "y": 610
+    },
+    "size": [
+      768,
+      222
+    ],
+    "shape": "farRimPolyline から画像下端(y=832)までを塗りつぶした領域",
+    "note": "手前ふちが画面外なので、cafe-bg.png版の『手前板だけ』とは違い天板全体がオクルーダーになる。この形のほうが単純で、着席キャラの下半身を確実に隠せる"
+  },
+  "seatSlot": {
+    "seatX": 600,
+    "handTargetY": 645,
+    "handTargetNote": "奥ふち(x=600でy≈617)より少し下。こうするとキャラの切り口がオクルーダーの裏に隠れる",
+    "scale": 0.36,
+    "scaleNote": "頭部が約171pxになる。scale 0.28/0.32/0.36/0.40 を比較して採用",
+    "destX": 474,
+    "destY": 250,
+    "charBottomY": 649,
+    "formula": "destX = seatX - bodyCenterX(350)*scale ; destY = handTargetY - tableContactY(1095)*scale",
+    "occluderCheck": "キャラ下端 y=649 がオクルーダー領域(奥ふち617〜画面下端)に入り、切り口が隠れることを確認"
+  },
+  "verified": {
+    "occluderTest": "赤いテスト矩形(y=400-832)を背後に置き、奥ふちできっちり切れることを確認",
+    "compositeTest": "scale 0.20/0.26/0.32/0.38 を比較し 0.32 を採用。キャラの下半身が天板の裏に隠れることを確認",
+    "v2": "背景・キャラともローカル生成し、なじませ処理まで通して FINAL_v2.png を確認"
+  },
+  "character": {
+    "file": "src/resource/chara/seated_blended.png",
+    "canvas": [
+      741,
+      1110
+    ],
+    "generatedLocally": true,
+    "model": "waiIllustriousSDXL_v170",
+    "seed": 688835356,
+    "size": "832x1216",
+    "steps": 26,
+    "cfg": 7.0,
+    "sampler": "euler_ancestral",
+    "promptKey": "(cel shading:1.1) + soft shading + warm orange sunset light from the right",
+    "promptNote": "初回の (cel shading:1.5) は平坦・高彩度になり背景から浮いた。1.1 に下げ、背景と同じ夕陽ライティングを指定したら馴染んだ",
+    "negativeKey": "close-up, portrait, head rest, hands on face, chin rest, flat color, vector art",
+    "negativeNote": "初回は顔寄りの頬杖ポーズになったため、これらを negative に追加して引きの自然な着席ポーズを得た",
+    "measured": {
+      "headTopY": 15,
+      "chinY": 490,
+      "headHeight_px": 475,
+      "bodyCenterX": 350,
+      "tableContactY": 1095,
+      "tableContactNote": "生成画像に写り込んだテーブルを色キーで除去した結果の下端。ここが背景テーブルの奥ふち付近に来るように配置する"
+    },
+    "cutout": {
+      "method": "白背景キー + 椅子(暗い木材, 輝度<120) + テーブル(B/R<0.58 かつ y>1010) を除去 → 最大連結成分 → 細片除去(開演算)",
+      "note": "生成画像には椅子とテーブルが写り込むので、単純な白抜きだけでは足りない。髪のオレンジ(B/R≈0.39)とテーブル(B/R≈0.33)が近いため、テーブル除去は下部(y>1010)に限定している"
+    }
+  },
+  "blending": {
+    "script": "tools/blend_char.py",
+    "why": "生成しただけのキャラは背景の夕陽の色かぶりを持たないため、そのまま乗せると浮く",
+    "measuredBackgroundLight": {
+      "ambient_RGB": [
+        103.6,
+        61.1,
+        24.4
+      ],
+      "ambient_normalized": [
+        1.644,
+        0.969,
+        0.387
+      ],
+      "sun_RGB": [
+        227.2,
+        164.4,
+        87.5
+      ],
+      "note": "座席まわりと窓ぎわを実測。青が強く落ちた暖色光"
+    },
+    "settings": {
+      "wb": 0.42,
+      "shadow_wb": 0.24,
+      "sat": 0.88,
+      "gain": 1.06,
+      "dir": 0.16,
+      "rim": 0.5,
+      "ao": 0.14,
+      "sun_side": "right"
+    },
+    "steps": [
+      "1. ホワイトバランス(スプリットトーン): 暗部を強めに環境光へ寄せる。一律にかけると青い服がオリーブ色に転ぶため明部は色を残す",
+      "2. 彩度を 0.88 に、gain 1.06 で明るさを補償",
+      "3. 方向光: 太陽側(右)を明るく暖かく、反対側を暗く",
+      "4. AO: 下側(テーブルに近い側)をわずかに暗く",
+      "5. リムライト: 太陽側の輪郭に暖色の縁光",
+      "6. アルファを 1.2px ぼかして切り抜き線をなじませる",
+      "7. 合成時にテーブル面へ楕円の接地影を落とす"
+    ]
+  }
+}

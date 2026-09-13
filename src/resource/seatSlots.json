@@ -1,0 +1,297 @@
+{
+  "$schema_note": "喫茶モカ 時間帯別キャラ合成システム(お試し版) - 手前中央テーブルの座標データ。全て背景画像 cafe-bg.png (1280x720px) のピクセル座標系。",
+  "$revision": {
+    "version": 4,
+    "changes": [
+      "【重要な訂正】v2で設定した scale=0.638 は誤り。cafe-bg2.png から換算した値だったが、2枚は独立生成された別画像で内部スケールに整合性が無いことが判明したため無効。cafe-bg.png 自身の家具を基準に再フィットし scale=0.46 とした",
+      "スケール決定を『cafe-bg.pngの椅子に対する実フィット』方式に変更。導出式と検証方法を scale.derivation に記載",
+      "handHeightGuideForComfyUI は v2 の値(y≈517)を維持。これは cafe-bg.png 自身の天板奥辺から算出しており、bg2からは『天板の奥行きの約8%だけ手前』という比率のみを借用しているため、スケール不整合の影響を受けない",
+      "v4: ローカルComfyUI(Stability Matrix / waiIllustriousSDXL_v170)で実際に着席ポーズを生成し、cafe-bg.pngへの合成を実機検証。検証結果を verifiedComposite に記載"
+    ],
+    "invalidatedMethod": {
+      "method": "cafe-bg2.png のキャラ頭部サイズから cafe-bg.png のスケールを換算する",
+      "whyInvalid": "2枚の画像で『同じはずの物体』の相対サイズが一致しない。コーヒーカップの受け皿幅の比は cafe-bg/bg2 = 86/114 = 0.754(ほぼ解像度比 0.766)なのに対し、テーブル手前左辺の長さの比は 226/472 = 0.479。もし同一シーンの同一スケールなら両者は一致するはずで、57%もずれている = 2枚はAIで別々に生成された別スケールの画像である",
+      "conclusion": "cafe-bg2.png から転用してよいのは『比率・姿勢・レイアウトの傾向』のみ。絶対スケールは cafe-bg.png 内で自己完結的に決めること"
+    }
+  },
+  "background": {
+    "file": "cafe-bg.png",
+    "width": 1280,
+    "height": 720
+  },
+  "tables": {
+    "table_center_front": {
+      "label": "手前中央テーブル",
+      "tabletopCorners": {
+        "left": {
+          "x": 462,
+          "y": 552
+        },
+        "right": {
+          "x": 925,
+          "y": 550
+        },
+        "front": {
+          "x": 680,
+          "y": 613,
+          "note": "カメラに最も近い頂点。天板とオクルーダー(手前板)の境界線の起点"
+        },
+        "backEstimated": {
+          "x": 700,
+          "y": 489,
+          "note": "奥側の頂点。椅子の背もたれでほぼ隠れているため、left/right/frontから対称性を仮定して算出した推定値(実測ではない)"
+        }
+      },
+      "tabletopDepth_px": 124,
+      "tabletopDepth_note": "front.y(613) - backEstimated.y(489)。画面上での天板の奥行き。手の位置の指定に使う",
+      "frontEdgePolyline_note": "天板とオクルーダーの境界線(=テーブルの手前端)。left→right間をこの折れ線で補間するとx位置ごとのY値が求まる。※これは『手を置く高さ』ではない点に注意(v2で訂正)",
+      "frontEdgePolyline": [
+        {
+          "x": 462,
+          "y": 552
+        },
+        {
+          "x": 520,
+          "y": 578
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 680,
+          "y": 613
+        },
+        {
+          "x": 760,
+          "y": 608
+        },
+        {
+          "x": 840,
+          "y": 585
+        },
+        {
+          "x": 925,
+          "y": 550
+        }
+      ],
+      "backEdgeLines_note": "天板の奥側の2辺(キャラクターに近い側)。着席キャラの手・肘はこの辺の近くに乗る",
+      "backEdgeLeft": {
+        "from": {
+          "x": 462,
+          "y": 552
+        },
+        "to": {
+          "x": 700,
+          "y": 489
+        },
+        "slopePerX": -0.2647
+      },
+      "backEdgeRight": {
+        "from": {
+          "x": 700,
+          "y": 489
+        },
+        "to": {
+          "x": 925,
+          "y": 550
+        },
+        "slopePerX": 0.2711
+      },
+      "tabletopSurfaceY": {
+        "atCenter_x680": 613,
+        "note": "テーブル手前端のY座標(x=680の位置)。オクルーダーの上端と一致する。手の高さの指定にはこの値ではなく handHeightGuideForComfyUI を参照すること"
+      }
+    }
+  },
+  "occluders": {
+    "table_center_front_board": {
+      "label": "手前中央テーブルの手前板(オクルーダー)",
+      "file": "table_occluder.png",
+      "appliesTo": "table_center_front",
+      "placement": {
+        "x": 457,
+        "y": 546,
+        "note": "背景画像上でこの(x,y)を左上として重ねればcafe-bg.pngと完全に一致する位置"
+      },
+      "size": {
+        "width": 473,
+        "height": 114
+      },
+      "sourcePolygon_note": "切り抜きに使用したポリゴン(背景座標系)。天板とオクルーダーの境界(topEdge)から、板の下端(bottomEdge)までの範囲を抜き出した",
+      "sourcePolygon": {
+        "topEdge": [
+          {
+            "x": 462,
+            "y": 552
+          },
+          {
+            "x": 520,
+            "y": 578
+          },
+          {
+            "x": 600,
+            "y": 600
+          },
+          {
+            "x": 680,
+            "y": 613
+          },
+          {
+            "x": 760,
+            "y": 608
+          },
+          {
+            "x": 840,
+            "y": 585
+          },
+          {
+            "x": 925,
+            "y": 550
+          }
+        ],
+        "bottomEdge": [
+          {
+            "x": 462,
+            "y": 584
+          },
+          {
+            "x": 520,
+            "y": 616
+          },
+          {
+            "x": 600,
+            "y": 642
+          },
+          {
+            "x": 680,
+            "y": 655
+          },
+          {
+            "x": 760,
+            "y": 650
+          },
+          {
+            "x": 840,
+            "y": 623
+          },
+          {
+            "x": 925,
+            "y": 582
+          }
+        ]
+      }
+    }
+  },
+  "seatSlots": {
+    "seat_01": {
+      "tableId": "table_center_front",
+      "occluderId": "table_center_front_board",
+      "charState": "seated",
+      "charStateEnum": [
+        "seated",
+        "away"
+      ],
+      "anchor": {
+        "x": 760,
+        "y": 480,
+        "note": "手前中央テーブルの奥にある椅子の中心X=760、座面Y=480(テーブルに隠れているため目視推定)。キャラの腰がここに来るように配置する"
+      },
+      "scale": {
+        "value": 0.46,
+        "status": "cafe-bg.png 上で実際に合成して視覚フィットさせた値(v3)",
+        "appliesToCharacterImage": {
+          "file": "resource/chara/friend.png",
+          "canvas": [
+            575,
+            719
+          ],
+          "headHeight_px": 216,
+          "note": "別のキャラ画像・別解像度に使う場合は、その画像の頭部高さ(頭頂〜顎)を測り、216px基準で比例換算すること。例: 頭部高さ180pxの画像なら 0.46 * 216/180 = 0.55"
+        },
+        "derivation": {
+          "constraint1": "配置式: headTopY = seatY(480) - waistAnchorY(char高さの58% = 417px) * scale",
+          "constraint2": "見た目の基準: 頭頂は椅子の背もたれ上端(y=336)より『頭の高さの約半分』ぶん上に来る。cafe-bg2.pngの着席実例で 88px / 頭部高さ180px = 0.49 だったため、この比率のみ借用",
+          "solve": "480 - 417s = 336 - (0.49 * 216)s  →  144 = 311s  →  s = 0.463",
+          "adopted": 0.46,
+          "visualCheck": "scale 0.38 / 0.42 / 0.45 / 0.48 の比較合成を作成して確認。0.45〜0.46 で頭頂が背もたれ上端をちょうど超え、自然に見えることを確認済み"
+        },
+        "confidence": "±0.03。座面Y=480がテーブルに隠れた推定値であることが主な誤差要因。実際の着席ポーズ画像ができたら composite_seat.py の --hand-y オプションで手の位置基準に再フィットするのが最も確実"
+      },
+      "calibrationHints": {
+        "chairRailTopY": 336,
+        "chairRailTopY_note": "手前中央テーブルの奥の椅子。背もたれ上端(実測)。頭頂はこれより上に来るのが自然",
+        "seatY_estimated": 480,
+        "seatY_note": "座面。テーブルに隠れており目視推定のため誤差あり",
+        "tableFrontEdgeY_atCenter": 613,
+        "tableBackEdgeY_atCenter": 489,
+        "handTargetY": 517
+      }
+    }
+  },
+  "handHeightGuideForComfyUI": {
+    "description": "着席ポーズ生成時に手を置く高さの目安。【v2で全面改訂】cafe-bg2.pngの着席実例を実測した結果、手は天板の『奥側の端』(キャラの体に近い側)に置かれることが判明した。旧v1の値(手前端 y≈600)は誤りなので使用しないこと。",
+    "measuredEvidence": {
+      "source": "cafe-bg2.png",
+      "handY": 622,
+      "backEdgeY_atHandX": 604,
+      "tabletopDepthAtHandX_px": 231,
+      "insetFromBackEdge_px": 18,
+      "insetRatio": 0.078,
+      "note": "手は天板の奥端から手前へ、奥行きのわずか約8%しか入っていない = ほぼ奥端に接している"
+    },
+    "recommendedForCafeBg": {
+      "insetFromBackEdge_px": 15,
+      "leftHandGuideX": 640,
+      "leftHandGuideY": 517,
+      "leftHandGuideY_derivation": "backEdgeLeft を x=640 で補間 → y=505。そこから手前へ15px → 520。丸めて517",
+      "rightHandGuideX": 770,
+      "rightHandGuideY": 521,
+      "rightHandGuideY_derivation": "backEdgeRight を x=770 で補間 → y=508。そこから手前へ15px → 523。丸めて521",
+      "note": "キャラのx位置を変える場合は backEdgeLeft / backEdgeRight の slopePerX で補間し、そこへ 15px 足すこと"
+    },
+    "forbiddenValue": {
+      "y": 600,
+      "reason": "v1で誤って推奨していた値。これは天板の『手前端』であり、着席キャラの手はここまで伸びない。この高さに手を描くとテーブルに覆いかぶさった不自然な姿勢になる"
+    }
+  },
+  "verifiedComposite": {
+    "date": "2026-08-14",
+    "status": "実機検証済み。背景→キャラ→オクルーダーの3層合成が意図どおり動作することを確認した",
+    "pipeline": [
+      "1. ComfyUI(127.0.0.1:8188)で着席ポーズを白背景で生成 (896x1024, steps 26, CFG 7.0, Euler a)",
+      "2. 白背景とテーブルの茶色を透過化し、最大連結成分だけ残して切り抜き (composite_seat.py の key_white 相当)",
+      "3. cafe-bg.png へ配置し、最前面に table_occluder.png を重ねる"
+    ],
+    "testAsset": {
+      "generated": "2026-08-14_18-02-08-waiIllustriousSDXL_v170-2145861654.png",
+      "cutout": "seated_test.png",
+      "cutoutSize": [
+        896,
+        981
+      ],
+      "measuredInCutout": {
+        "headTopY": 5,
+        "chinY": 525,
+        "headHeight_px": 520,
+        "tableContactY": 815,
+        "bodyCenterX": 450
+      }
+    },
+    "placementSolved": {
+      "scale": 0.22,
+      "scaleNote": "この生成画像は顔寄りのクローズアップのため頭部が520pxと大きい。scale=0.22で頭部が約114pxとなり、cafe-bg.png上で自然に見えることを目視確認。頭部高さ基準の一般式は scale = 99 / (その画像の頭部高さpx)",
+      "destX": 661,
+      "destY": 337,
+      "formula": "destX = seatX(760) - bodyCenterX(450)*scale ; destY = handTargetY(517) - tableContactY(815)*scale",
+      "resultingBottomY": 552,
+      "occluderCheck": "キャラ画像の下端(y=552)がオクルーダー領域(y=546-660)に入り、切り口が手前板の裏に隠れることを確認"
+    },
+    "findings": [
+      "手の高さ y=517 の指定は妥当だった。生成画像のテーブル接地線をこのYに合わせると、キャラがテーブルに自然に肘/腕を乗せて見える",
+      "このポーズ(頬杖・上半身クローズアップ)では体の下端がもともと天板の奥端付近で切れるため、オクルーダーの出番は小さい。オクルーダーが本当に効くのは全身が写る引きの着席ポーズのとき",
+      "プロンプトの (cel shading:1.5) は強すぎた。生成物が平坦・高彩度になり、背景(cafe-bg.png)の柔らかい塗りから浮く。次回は (cel shading:1.1) 程度に下げ、friend.png の絵柄に寄せることを推奨",
+      "生成画像が顔寄りになりすぎた。negative に 'close-up, portrait' を足すか、positive に 'cowboy shot' を入れて引きの構図にすると、全身に近い着席ポーズが得られる"
+    ]
+  }
+}
