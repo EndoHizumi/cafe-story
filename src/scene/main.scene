@@ -8,10 +8,10 @@
     <text>カウンターの席に、見知った顔が座っていた。</text>
     <show mode="bg" src="./src/resource/background/counter.png" />
     <text>友人のユキが手を振っている。</text>
-    <show src="./src/resource/chara/friend.png" name="ユキ" pos="center:bottom" />
+    <show src="./src/resource/chara/friend.png" name="ユキ" pos="center:middle" />
     <say name="ユキ">やっほー、遅かったじゃん！</say>
     <say name="ユキ">もう注文しちゃおうかと思ってたよ。</say>
-    <show src="./src/resource/chara/master.png" name="マスター" pos="right:bottom" />
+    <show src="./src/resource/chara/master.png" name="マスター" pos="right:middle" />
     <text>ユキと、カウンターの向こうにマスターが立っている。</text>
     <say name="マスター">いらっしゃい</say>
     <say name="ユキ">何飲む？ おすすめはカフェラテだよ。</say>
