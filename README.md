@@ -20,7 +20,10 @@ WebTaleKit で作られた短編ビジュアルノベルゲームです。
 
 ### 起動
 
+Node.js 20 以上が必要です。
+
 ```bash
+npm install
 npm run play
 ```
 
@@ -82,6 +85,7 @@ cafe-story/
 ├── src/
 │   ├── index.js          # エントリーポイント
 │   ├── scene/            # シナリオファイル (.scene)
+│   │   ├── title.scene   # タイトル画面のシーン
 │   │   ├── main.scene    # メインシーン（喫茶店）
 │   │   └── ending.scene  # エンディングシーン
 │   ├── screen/           # 画面テンプレート (.html)
@@ -99,10 +103,10 @@ cafe-story/
 ### シナリオの編集
 
 `src/scene/*.scene` を編集後、`npm run dev` を実行するとコンパイルされます。
-シナリオの文法は [WebTaleKit ドキュメント](https://github.com/your-repo/webTaleKit) を参照してください。
+シナリオの文法は [WebTaleKit ドキュメント](https://endohizumi.github.io/webTaleKit/tag-reference.html) を参照してください。
 
 ## 技術スタック
 
-- WebTaleKit — ビジュアルノベルエンジン
+- [WebTaleKit](https://github.com/EndoHizumi/webTaleKit) 0.3.5 — ビジュアルノベルエンジン
 - Webpack 5
 - JavaScript (ES Modules)

@@ -1,6 +1,6 @@
 <scene>
   <scenario>
-    <text speed="0.5" wait="true" clear="true">ダミー</text>
+    <text speed="0.5">ダミー</text>
     <jump index="0"></jump>
   </scenario>
 
