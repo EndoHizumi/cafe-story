@@ -5,7 +5,7 @@
     <text>アリスは手を振って、夕暮れの街に消えていった。</text>
     <text>— Fin —</text>
     <choice>
-      <item label="タイトルに戻る" onSelect="toTitle">
+      <item label="タイトルに戻る">
         <route to="title" />
       </item>
     </choice>
