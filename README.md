@@ -94,6 +94,8 @@ cafe-story/
 │   └── resource/         # 画像・音声素材
 │       ├── background/   # 背景画像
 │       ├── chara/        # キャラクター画像
+│       ├── cg/           # イベントCG（書籍の第6章の例で使う）
+│       ├── drink/        # 飲み物の画像（書籍の第5章の例で使う）
 │       ├── bgm/          # BGM
 │       └── se/           # 効果音
 ├── engineConfig.json     # エンジン設定
